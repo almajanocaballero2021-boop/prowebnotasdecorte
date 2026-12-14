@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UniTrack Aragón | Tu futuro empieza aquí</title>
+
+<style>
+:root {
+    --azul: #1769ff;
+    --oscuro: #101a35;
+    --fondo: #f3f6fc;
+    --texto: #192846;
+    --gris: #64728b;
+    --blanco: #ffffff;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--fondo);
+    color: var(--texto);
+}
+
+/* MENÚ LATERAL */
+.sidebar {
+    position: fixed;
+    width: 245px;
+    height: 100vh;
+    background: var(--oscuro);
+    color: white;
+    padding: 25px 17px;
+    display: flex;
+    flex-direction: column;
+    z-index: 10;
+}
+
+.logo {
+    font-size: 21px;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.logo span {
+    color: #65a0ff;
+}
+
+.eslogan {
+    color: #aab8d2;
+    font-size: 11px;
+    margin-bottom: 35px;
+}
+
+.nav-title {
+    color: #8292b0;
+    font-size: 11px;
+    margin: 15px 10px 8px;
+    text-transform: uppercase;
+}
+
+.sidebar a {
+    display: block;
+    padding: 13px;
+    margin-bottom: 5px;
+    color: #d8e1f2;
+    text-decoration: none;
+    border-radius: 9px;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+    background: #243e6c;
+    color: white;
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+    border-top: 1px solid #35415a;
+    padding-top: 15px;
+    color: #9eacc6;
+    font-size: 11px;
+}
+
+/* CONTENIDO PRINCIPAL */
+main {
+    margin-left: 245px;
+    padding: 30px 35px;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.topbar p {
+    color: var(--gris);
+    font-size: 13px;
+}
+
+.badge {
+    background: #e4f5ed;
+    color: #16835f;
+    padding: 8px 13px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+/* PORTADA */
+.hero {
+    background: linear-gradient(120deg, #101a35, #1d4d91);
+    color: white;
+    padding: 45px;
+    border-radius: 20px;
+    display: grid;
+    grid-template-columns: 1.4fr 0.6fr;
+    align-items: center;
+    gap: 25px;
+    overflow: hidden;
+}
+
+.hero small {
+    color: #9fc2ff;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-weight: bold;
+}
+
+.hero h1 {
+    font-size: 38px;
+    line-height: 1.15;
+    margin: 15px 0;
+}
+
+.hero h1 span {
+    color: #69a6ff;
+}
+
+.hero p {
+    color: #d7e3f7;
+    line-height: 1.7;
+    max-width: 600px;
+}
+
+.hero-image {
+    text-align: center;
+    font-size: 110px;
+    background: #ffffff12;
+    border: 1px solid #ffffff30;
+    border-radius: 50%;
+    padding: 25px;
+}
+
+.button {
+    display: inline-block;
+    background: var(--azul);
+    color: white;
+    text-decoration: none;
+    padding: 13px 19px;
+    border-radius: 9px;
+    margin-top: 22px;
+    font-weight: bold;
+    font-size: 13px;
+    transition: 0.2s;
+}
+
+.button:hover {
+    background: #0754db;
+    transform: translateY(-2px);
+}
+
+/* SECCIONES */
+.section-title {
+    margin: 35px 0 17px;
+}
+
+.section-title h2 {
+    font-size: 22px;
+    margin-bottom: 5px;
+}
+
+.section-title p {
+    color: var(--gris);
+    font-size: 13px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 17px;
+}
+
+.card {
+    background: var(--blanco);
+    padding: 23px;
+    border: 1px solid #e1e8f3;
+    border-radius: 15px;
+    box-shadow: 0 6px 20px #142c500a;
+    transition: 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 25px #142c5018;
+}
+
+.card-icon {
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    background: #eaf1ff;
+    border-radius: 13px;
+    font-size: 24px;
+    margin-bottom: 15px;
+}
+
+.card h3 {
+    font-size: 16px;
+    margin-bottom: 9px;
+}
+
+.card p {
+    color: var(--gris);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.card a {
+    display: inline-block;
+    color: var(--azul);
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: bold;
+    margin-top: 15px;
+}
+
+/* HISTORIA Y PROYECTO */
+.lower-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 17px;
+    margin-top: 20px;
+}
+
+.panel {
+    background: white;
+    padding: 25px;
+    border: 1px solid #e1e8f3;
+    border-radius: 15px;
+}
+
+.panel h2 {
+    font-size: 19px;
+    margin-bottom: 12px;
+}
+
+.panel p {
+    color: var(--gris);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.timeline {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 25px;
+    text-align: center;
+}
+
+.step {
+    flex: 1;
+}
+
+.step-number {
+    width: 32px;
+    height: 32px;
+    margin: auto auto 9px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--azul);
+    color: white;
+    font-weight: bold;
+}
+
+.step strong {
+    display: block;
+    font-size: 11px;
+}
+
+.step small {
+    color: var(--gris);
+    font-size: 10px;
+}
+
+/* PÁGINAS INTERNAS */
+.page {
+    display: none;
+}
+
+.page.active {
+    display: block;
+}
+
+.page-heading {
+    margin: 15px 0 25px;
+}
+
+.page-heading h1 {
+    font-size: 30px;
+    margin-bottom: 8px;
+}
+
+.page-heading p {
+    color: var(--gris);
+    font-size: 14px;
+}
+
+.form-box {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    border: 1px solid #e1e8f3;
+    max-width: 650px;
+}
+
+.form-box label {
+    display: block;
+    font-weight: bold;
+    font-size: 13px;
+    margin: 15px 0 7px;
+}
+
+.form-box input,
+.form-box select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #dce4f1;
+    border-radius: 8px;
+    background: #fbfcff;
+}
+
+.resultado {
+    background: #eaf1ff;
+    color: #174b9a;
+    padding: 17px;
+    margin-top: 18px;
+    border-radius: 10px;
+    display: none;
+}
+
+.resultado strong {
+    display: block;
+    font-size: 26px;
+}
+
+.degree-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.degree {
+    background: white;
+    padding: 20px;
+    border: 1px solid #e1e8f3;
+    border-radius: 13px;
+}
+
+.degree h3 {
+    margin-bottom: 7px;
+}
+
+.degree p {
+    color: var(--gris);
+    font-size: 13px;
+}
+
+.degree span {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 5px 9px;
+    background: #eaf1ff;
+    color: #2459a8;
+    border-radius: 15px;
+    font-size: 11px;
+}
+
+/* PIE DE PÁGINA */
+footer {
+    margin-top: 35px;
+    padding: 22px 5px;
+    border-top: 1px solid #dfe6f1;
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    flex-wrap: wrap;
+    color: var(--gris);
+    font-size: 11px;
+}
+
+/* ADAPTACIÓN A MÓVILES */
+@media (max-width: 950px) {
+    .sidebar {
+        width: 205px;
+    }
+
+    main {
+        margin-left: 205px;
+        padding: 22px;
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-image {
+        display: none;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    .lower-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 650px) {
+    .sidebar {
+        position: relative;
+        width: 100%;
+        height: auto;
+    }
+
+    .eslogan,
+    .sidebar-bottom,
+    .nav-title {
+        display: none;
+    }
+
+    .sidebar nav {
+        display: flex;
+        overflow-x: auto;
+        gap: 5px;
+        margin-top: 15px;
+    }
+
+    .sidebar a {
+        white-space: nowrap;
+        font-size: 11px;
+    }
+
+    main {
+        margin-left: 0;
+        padding: 18px;
+    }
+
+    .hero {
+        padding: 27px;
+    }
+
+    .hero h1 {
+        font-size: 29px;
+    }
+
+    .degree-list {
+        grid-template-columns: 1fr;
+    }
+
+    .timeline {
+        flex-wrap: wrap;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- MENÚ DE NAVEGACIÓN -->
+<aside class="sidebar">
+    <div class="logo">🎓 UniTrack <span>Aragón</span></div>
+    <p class="eslogan">Tu futuro universitario empieza aquí</p>
+
+    <nav>
+        <div class="nav-title">Menú principal</div>
+
+        <a href="#" class="active" onclick="mostrarPagina('inicio', this)">🏠 Inicio</a>
+        <a href="#" onclick="mostrarPagina('calculadora', this)">🧮 Calculadora PAU</a>
+        <a href="#" onclick="mostrarPagina('grados', this)">🎓 Explorar grados</a>
+        <a href="#" onclick="mostrarPagina('comparador', this)">⚖️ Comparador</a>
+        <a href="#" onclick="mostrarPagina('historia', this)">📖 Sobre nosotros</a>
+    </nav>
+
+    <div class="sidebar-bottom">
+        Proyecto de 2.º de Bachillerato<br>
+        Equipo: Juan y Jiarui
+    </div>
+</aside>
+
+<main>
+
+<!-- BARRA SUPERIOR -->
+<div class="topbar">
+    <p>UniTrack Aragón / <strong id="breadcrumb">Inicio</strong></p>
+    <span class="badge">● Proyecto educativo</span>
+</div>
+
+<!-- INICIO -->
+<section id="inicio" class="page active">
+
+    <div class="hero">
+        <div>
+            <small>Orientación universitaria en Aragón</small>
+
+            <h1>
+                Elegir tu futuro no debería ser
+                <span>un examen sorpresa.</span>
+            </h1>
+
+            <p>
+                ¡Para eso está UniTrack Aragón! Calcula tu nota,
+                descubre grados, compara opciones y toma decisiones
+                con más información para tu futuro universitario.
+            </p>
+
+            <a href="#" class="button"
+               onclick="mostrarPagina('calculadora', document.querySelectorAll('.sidebar a')[1])">
+               🧮 Calcular mi nota →
+            </a>
+
+            <a href="#" class="button"
+               onclick="mostrarPagina('grados', document.querySelectorAll('.sidebar a')[2])">
+               Explorar grados →
+            </a>
+        </div>
+
+        <div class="hero-image">🎓</div>
+    </div>
+
+    <div class="section-title">
+        <h2>Descubre nuestras herramientas</h2>
+        <p>Tres funcionalidades para ayudarte a planificar tu futuro.</p>
+    </div>
+
+    <div class="cards">
+
+        <article class="card">
+            <div class="card-icon">🧮</div>
+            <h3>F1. Calculadora PAU</h3>
+            <p>
+                Introduce tus calificaciones de Bachillerato y de la PAU
+                para conocer tu nota de admisión sobre 14.
+            </p>
+            <a href="#" onclick="mostrarPagina('calculadora', document.querySelectorAll('.sidebar a')[1])">
+                Acceder a la calculadora →
+            </a>
+        </article>
+
+        <article class="card">
+            <div class="card-icon">🎓</div>
+            <h3>F2. Explorar grados</h3>
+            <p>
+                Busca titulaciones universitarias, descubre dónde
+                estudiarlas y consulta sus notas de corte anteriores.
+            </p>
+            <a href="#" onclick="mostrarPagina('grados', document.querySelectorAll('.sidebar a')[2])">
+                Explorar titulaciones →
+            </a>
+        </article>
+
+        <article class="card">
+            <div class="card-icon">⚖️</div>
+            <h3>F3. Comparador de grados</h3>
+            <p>
+                Compara diferentes carreras y universidades para
+                conocer sus diferencias y valorar alternativas.
+            </p>
+            <a href="#" onclick="mostrarPagina('comparador', document.querySelectorAll('.sidebar a')[3])">
+                Comparar grados →
+            </a>
+        </article>
+
+    </div>
+
+    <div class="lower-grid">
+
+        <article class="panel">
+            <h2>⭐ Nuestra historia</h2>
+            <p>
+                UniTrack Aragón nació de una pregunta muy habitual:
+                «¿Qué puedo estudiar con mi nota y dónde?».
+                Encontrar toda la información universitaria puede
+                convertirse en una auténtica investigación.
+            </p>
+            <br>
+            <p>
+                Queremos reunir datos y herramientas de orientación
+                en una sola página. Porque bastante tenemos ya con
+                la PAU como para convertirnos también en detectives
+                de universidades.
+            </p>
+        </article>
+
+        <article class="panel">
+            <h2>🚀 Nuestro proyecto en 5 pasos</h2>
+
+            <div class="timeline">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <strong>La idea</strong>
+                    <small>Detectar el problema</small>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <strong>Investigación</strong>
+                    <small>Buscar información</small>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <strong>Diseño</strong>
+                    <small>Planificar la web</small>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <strong>Creación</strong>
+                    <small>Programar la página</small>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">5</div>
+                    <strong>El futuro</strong>
+                    <small>Seguir mejorando</small>
+                </div>
+            </div>
+        </article>
+
+    </div>
+</section>
+
+<!-- CALCULADORA -->
+<section id="calculadora" class="page">
+    <div class="page-heading">
+        <h1>🧮 Calculadora PAU</h1>
+        <p>Una primera demostración de nuestra futura herramienta de cálculo.</p>
+    </div>
+
+    <div class="form-box">
+        <h2>Simula tu nota de acceso</h2>
+
+        <label for="bachillerato">Nota media de Bachillerato (0-10)</label>
+        <input type="number" id="bachillerato" min="0" max="10" step="0.01" placeholder="Ej. 8.5">
+
+        <label for="fase">Nota de la fase obligatoria (0-10)</label>
+        <input type="number" id="fase" min="0" max="10" step="0.01" placeholder="Ej. 7.5">
+
+        <button class="button" onclick="calcularNota()">Calcular nota</button>
+
+        <div class="resultado" id="resultado">
+            Tu nota orientativa es:
+            <strong id="notaFinal"></strong>
+            <small>Esta demostración no incluye todavía las ponderaciones específicas de cada grado.</small>
+        </div>
+    </div>
+</section>
+
+<!-- EXPLORAR GRADOS -->
+<section id="grados" class="page">
+    <div class="page-heading">
+        <h1>🎓 Explorar grados</h1>
+        <p>Algunas titulaciones que podrás descubrir en UniTrack Aragón.</p>
+    </div>
+
+    <div class="degree-list">
+        <article class="degree">
+            <h3>Ingeniería Informática</h3>
+            <p>Universidad de Zaragoza</p>
+            <span>Tecnología e ingeniería</span>
+        </article>
+
+        <article class="degree">
+            <h3>Medicina</h3>
+            <p>Universidad de Zaragoza</p>
+            <span>Ciencias de la salud</span>
+        </article>
+
+        <article class="degree">
+            <h3>Derecho</h3>
+            <p>Universidad de Zaragoza</p>
+            <span>Ciencias sociales</span>
+        </article>
+
+        <article class="degree">
+            <h3>Administración y Dirección de Empresas</h3>
+            <p>Universidad de Zaragoza</p>
+            <span>Economía y empresa</span>
+        </article>
+    </div>
+
+    <p style="margin-top:20px;color:#64728b;font-size:12px">
+        Ejemplos de titulaciones. Las notas de corte y la información
+        oficial se incorporarán en futuras versiones.
+    </p>
+</section>
+
+<!-- COMPARADOR -->
+<section id="comparador" class="page">
+    <div class="page-heading">
+        <h1>⚖️ Comparador de grados</h1>
+        <p>Una vista previa de cómo podremos comparar diferentes titulaciones.</p>
+    </div>
+
+    <div class="panel">
+        <h2>Ejemplo de comparación</h2>
+        <table style="width:100%;border-collapse:collapse;margin-top:18px;font-size:13px">
+            <tr style="background:#eaf1ff">
+                <th style="padding:13px;text-align:left">Característica</th>
+                <th style="padding:13px;text-align:left">Informática</th>
+                <th style="padding:13px;text-align:left">Medicina</th>
+            </tr>
+            <tr>
+                <td style="padding:13px;border-bottom:1px solid #eee">Universidad</td>
+                <td style="padding:13px;border-bottom:1px solid #eee">Zaragoza</td>
+                <td style="padding:13px;border-bottom:1px solid #eee">Zaragoza</td>
+            </tr>
+            <tr>
+                <td style="padding:13px;border-bottom:1px solid #eee">Duración habitual</td>
+                <td style="padding:13px;border-bottom:1px solid #eee">4 años</td>
+                <td style="padding:13px;border-bottom:1px solid #eee">6 años</td>
+            </tr>
+            <tr>
+                <td style="padding:13px">Área</td>
+                <td style="padding:13px">Ingeniería</td>
+                <td style="padding:13px">Salud</td>
+            </tr>
+        </table>
+        <p style="margin-top:15px;color:#64728b;font-size:11px">
+            Tabla ilustrativa. En futuras versiones se añadirán datos
+            oficiales y notas de corte verificadas.
+        </p>
+    </div>
+</section>
+
+<!-- SOBRE NOSOTROS -->
+<section id="historia" class="page">
+    <div class="page-heading">
+        <h1>📖 Sobre UniTrack Aragón</h1>
+        <p>Conoce el origen y el objetivo de nuestro proyecto.</p>
+    </div>
+
+    <div class="about-banner" style="background:#142b52;color:white;padding:28px;border-radius:15px">
+        <h2>Una idea para facilitar tu futuro</h2>
+        <p style="line-height:1.8;margin-top:12px">
+            Somos dos estudiantes de 2.º de Bachillerato que hemos
+            creado UniTrack Aragón para ayudar a otros estudiantes
+            a orientarse en el proceso de acceso a la universidad.
+            Queremos ofrecer información clara, herramientas útiles
+            y datos que faciliten la comparación de distintas opciones.
+        </p>
+    </div>
+
+    <div class="panel" style="margin-top:18px">
+        <h2>Nuestro equipo</h2>
+        <p><strong>Juan:</strong> diseño de la interfaz y experiencia de usuario.</p>
+        <p><strong>Jiarui:</strong> programación y desarrollo de funcionalidades.</p>
+        <p style="margin-top:12px">Dos estudiantes, una idea y muchas líneas de código.</p>
+    </div>
+</section>
+
+<!-- PIE DE PÁGINA -->
+<footer>
+    <div>
+        <strong>UniTrack Aragón</strong><br>
+        Tu futuro universitario empieza aquí.
+    </div>
+    <div>
+        Equipo: Juan y Jiarui<br>
+        Curso: 2.º de Bachillerato
+    </div>
+    <div>
+        Proyecto educativo · Aragón
+    </div>
+</footer>
+
+</main>
+
+<script>
+// Cambia entre las diferentes secciones de la página.
+function mostrarPagina(id, enlace) {
+    document.querySelectorAll(".page").forEach(function(pagina) {
+        pagina.classList.remove("active");
+    });
+
+    document.getElementById(id).classList.add("active");
+
+    document.querySelectorAll(".sidebar a").forEach(function(a) {
+        a.classList.remove("active");
+    });
+
+    if (enlace) {
+        enlace.classList.add("active");
+    }
+
+    const nombres = {
+        inicio: "Inicio",
+        calculadora: "Calculadora PAU",
+        grados: "Explorar grados",
+        comparador: "Comparador",
+        historia: "Sobre nosotros"
+    };
+
+    document.getElementById("breadcrumb").textContent = nombres[id];
+    window.scrollTo(0, 0);
+}
+
+// Demostración sencilla de la fórmula de acceso:
+// 60 % Bachillerato + 40 % fase obligatoria de la PAU.
+function calcularNota() {
+    const bachillerato = parseFloat(document.getElementById("bachillerato").value);
+    const fase = parseFloat(document.getElementById("fase").value);
+
+    if (
+        isNaN(bachillerato) || isNaN(fase) ||
+        bachillerato < 0 || bachillerato > 10 ||
+        fase < 0 || fase > 10
+    ) {
+        alert("Introduce las dos notas entre 0 y 10.");
+        return;
+    }
+
+    const nota = bachillerato * 0.6 + fase * 0.4;
+
+    document.getElementById("notaFinal").textContent =
+        nota.toFixed(2) + " / 10";
+
+    document.getElementById("resultado").style.display = "block";
+}
+</script>
+
+</body>
+</html>
+
