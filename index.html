@@ -1,29 +1,263 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <title>[Nombre del proyecto]</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UniTrack Aragón – Notas de corte</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5fb;
+            color: #1e293b;
+            padding: 35px 20px;
+        }
+
+        header {
+            background: linear-gradient(135deg, #123b70, #2875c7);
+            color: white;
+            padding: 45px 25px;
+            text-align: center;
+            border-radius: 16px;
+            margin-bottom: 30px;
+        }
+
+        header h1 {
+            font-size: 32px;
+            margin-bottom: 12px;
+        }
+
+        header p {
+            color: #dbeafe;
+            font-size: 16px;
+        }
+
+        .container {
+            max-width: 1150px;
+            margin: auto;
+        }
+
+        .intro {
+            margin-bottom: 25px;
+        }
+
+        .intro h2 {
+            color: #174b83;
+            margin-bottom: 8px;
+        }
+
+        .intro p {
+            color: #64748b;
+        }
+
+        .table-container {
+            background: white;
+            border-radius: 14px;
+            padding: 20px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 650px;
+        }
+
+        th {
+            background: #174b83;
+            color: white;
+            padding: 16px 12px;
+            text-align: left;
+        }
+
+        td {
+            padding: 15px 12px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        tbody tr:hover {
+            background: #eff6ff;
+        }
+
+        td a {
+            color: #2563eb;
+            text-decoration: none;
+        }
+
+        td a:hover {
+            text-decoration: underline;
+        }
+
+        .status {
+            margin-top: 18px;
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 35px;
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        @media (max-width: 600px) {
+            header h1 {
+                font-size: 24px;
+            }
+
+            body {
+                padding: 15px;
+            }
+        }
+    </style>
 </head>
+
 <body>
-  <header>
-    <h1>[Nombre del proyecto]</h1>
-    <nav>
-      <a href="#f1">[Funcionalidad 1]</a> |
-      <a href="#f2">[Funcionalidad 2]</a> |
-      <a href="#f3">[Funcionalidad 3]</a>
-    </nav>
-  </header>
 
-  <main>
-    <p>[Elevator pitch del Hito 1]</p>
-    <section id="f1"><h2>[Funcionalidad 1]</h2><p>[Descripción]</p></section>
-    <section id="f2"><h2>[Funcionalidad 2]</h2><p>[Descripción]</p></section>
-    <section id="f3"><h2>[Funcionalidad 3]</h2><p>[Descripción]</p></section>
-  </main>
+    <div class="container">
 
-  <footer>
-    <p>[Nombres del equipo] – [Curso y grupo]</p>
-  </footer>
+        <header>
+            <h1>UniTrack Aragón</h1>
+            <p>Explora las notas de corte y encuentra tu futuro universitario.</p>
+        </header>
+
+        <section class="intro">
+            <h2>Notas de corte universitarias</h2>
+            <p>Consulta los grados, universidades y notas de acceso disponibles.</p>
+        </section>
+
+        <div class="table-container">
+            <table>
+                <thead id="table-head"></thead>
+                <tbody id="table-body"></tbody>
+            </table>
+
+            <p class="status" id="status">Cargando datos...</p>
+        </div>
+
+        <footer>
+            UniTrack Aragón · Tu futuro universitario empieza aquí.
+        </footer>
+
+    </div>
+
+    <script>
+        // Cargar el archivo CSV
+        async function cargarDatos() {
+            const status = document.getElementById("status");
+
+            try {
+                const respuesta = await fetch("notas.csv");
+
+                if (!respuesta.ok) {
+                    throw new Error("No se ha encontrado notas.csv");
+                }
+
+                const texto = await respuesta.text();
+
+                // Separar el contenido en líneas
+                const lineas = texto.trim().split(/\r?\n/);
+
+                // Detectar los encabezados
+                const encabezados = separarCSV(lineas[0]);
+
+                // Crear la cabecera de la tabla
+                const head = document.getElementById("table-head");
+
+                const filaCabecera = document.createElement("tr");
+
+                encabezados.forEach(columna => {
+                    const th = document.createElement("th");
+                    th.textContent = columna.replaceAll("_", " ");
+                    filaCabecera.appendChild(th);
+                });
+
+                head.appendChild(filaCabecera);
+
+                // Crear las filas con los datos
+                const body = document.getElementById("table-body");
+
+                for (let i = 1; i < lineas.length; i++) {
+                    if (!lineas[i].trim()) continue;
+
+                    const valores = separarCSV(lineas[i]);
+                    const fila = document.createElement("tr");
+
+                    valores.forEach(valor => {
+                        const td = document.createElement("td");
+
+                        // Si el valor es un enlace, convertirlo en clicable
+                        if (valor.startsWith("http://") ||
+                            valor.startsWith("https://")) {
+
+                            const enlace = document.createElement("a");
+                            enlace.href = valor;
+                            enlace.textContent = valor;
+                            enlace.target = "_blank";
+                            enlace.rel = "noopener noreferrer";
+                            td.appendChild(enlace);
+
+                        } else {
+                            td.textContent = valor;
+                        }
+
+                        fila.appendChild(td);
+                    });
+
+                    body.appendChild(fila);
+                }
+
+                status.textContent =
+                    "Datos cargados correctamente: " +
+                    (lineas.length - 1) + " registros.";
+
+            } catch (error) {
+                status.textContent = "Error: " + error.message;
+            }
+        }
+
+        // Separar correctamente los valores del CSV
+        function separarCSV(linea) {
+            const resultado = [];
+            let valor = "";
+            let dentroComillas = false;
+
+            for (let i = 0; i < linea.length; i++) {
+                const caracter = linea[i];
+
+                if (caracter === '"') {
+                    if (dentroComillas && linea[i + 1] === '"') {
+                        valor += '"';
+                        i++;
+                    } else {
+                        dentroComillas = !dentroComillas;
+                    }
+                } else if (caracter === ";" && !dentroComillas) {
+                    resultado.push(valor.trim());
+                    valor = "";
+                } else {
+                    valor += caracter;
+                }
+            }
+
+            resultado.push(valor.trim());
+            return resultado;
+        }
+
+        // Ejecutar la función al cargar la página
+        cargarDatos();
+    </script>
+
 </body>
 </html>
+
 
