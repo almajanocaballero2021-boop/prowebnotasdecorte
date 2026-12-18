@@ -2,262 +2,1030 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>UniTrack Aragón – Notas de corte</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UniTrack Aragón</title>
 
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;600;700;800&display=swap');
 
-        body {
-            font-family: Arial, sans-serif;
-            background: #f1f5fb;
-            color: #1e293b;
-            padding: 35px 20px;
-        }
+:root {
+    --blue: #4263eb;
+    --navy: #172554;
+    --bg: #f5f6fc;
+    --white: #fff;
+    --text: #283452;
+    --muted: #8992a8;
+    --border: #e9ebf3;
+}
 
-        header {
-            background: linear-gradient(135deg, #123b70, #2875c7);
-            color: white;
-            padding: 45px 25px;
-            text-align: center;
-            border-radius: 16px;
-            margin-bottom: 30px;
-        }
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-        header h1 {
-            font-size: 32px;
-            margin-bottom: 12px;
-        }
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+}
 
-        header p {
-            color: #dbeafe;
-            font-size: 16px;
-        }
+/* MENÚ LATERAL */
 
-        .container {
-            max-width: 1150px;
-            margin: auto;
-        }
+.sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 250px;
+    height: 100vh;
+    background: white;
+    border-right: 1px solid var(--border);
+    padding: 28px 18px;
+    display: flex;
+    flex-direction: column;
+    z-index: 10;
+}
 
-        .intro {
-            margin-bottom: 25px;
-        }
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 0 10px 38px;
+    color: var(--navy);
+    font-family: 'Manrope', sans-serif;
+    font-weight: 800;
+    font-size: 19px;
+}
 
-        .intro h2 {
-            color: #174b83;
-            margin-bottom: 8px;
-        }
+.logo-icon {
+    width: 39px;
+    height: 39px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #4263eb, #9179ed);
+    color: white;
+    display: grid;
+    place-items: center;
+    font-size: 20px;
+}
 
-        .intro p {
-            color: #64748b;
-        }
+.menu-title {
+    color: #a0a7b9;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    padding: 0 12px;
+    margin-bottom: 12px;
+}
 
-        .table-container {
-            background: white;
-            border-radius: 14px;
-            padding: 20px;
-            box-shadow: 0 5px 20px rgba(0,0,0,0.06);
-            overflow-x: auto;
-        }
+.menu a {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 13px 14px;
+    margin-bottom: 5px;
+    text-decoration: none;
+    color: #727d97;
+    border-radius: 11px;
+    font-size: 13px;
+    font-weight: 600;
+    transition: .2s;
+}
 
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            min-width: 650px;
-        }
+.menu a:hover,
+.menu a.active {
+    color: var(--blue);
+    background: #edf1ff;
+}
 
-        th {
-            background: #174b83;
-            color: white;
-            padding: 16px 12px;
-            text-align: left;
-        }
+.menu a span {
+    font-size: 17px;
+}
 
-        td {
-            padding: 15px 12px;
-            border-bottom: 1px solid #e2e8f0;
-        }
+.sidebar-bottom {
+    margin-top: auto;
+    padding: 17px 12px;
+    background: #f5f6fc;
+    border-radius: 12px;
+    font-size: 11px;
+    color: var(--muted);
+    line-height: 1.7;
+}
 
-        tbody tr:hover {
-            background: #eff6ff;
-        }
+/* CONTENIDO PRINCIPAL */
 
-        td a {
-            color: #2563eb;
-            text-decoration: none;
-        }
+main {
+    margin-left: 250px;
+}
 
-        td a:hover {
-            text-decoration: underline;
-        }
+.topbar {
+    height: 75px;
+    background: white;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 45px;
+}
 
-        .status {
-            margin-top: 18px;
-            color: #64748b;
-            font-size: 14px;
-        }
+.topbar-label {
+    font-size: 13px;
+    color: var(--muted);
+}
 
-        footer {
-            text-align: center;
-            margin-top: 35px;
-            color: #64748b;
-            font-size: 13px;
-        }
+.topbar-tag {
+    background: #edf1ff;
+    color: var(--blue);
+    padding: 8px 13px;
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: 700;
+}
 
-        @media (max-width: 600px) {
-            header h1 {
-                font-size: 24px;
-            }
+.content {
+    max-width: 1200px;
+    padding: 38px 45px 60px;
+    margin: auto;
+}
 
-            body {
-                padding: 15px;
-            }
-        }
-    </style>
+.page {
+    display: none;
+}
+
+.page.active {
+    display: block;
+}
+
+/* INICIO */
+
+.welcome {
+    margin-bottom: 25px;
+}
+
+.welcome small {
+    color: var(--blue);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-weight: 800;
+    font-size: 11px;
+}
+
+.welcome h1 {
+    font-family: 'Manrope', sans-serif;
+    color: var(--navy);
+    font-size: clamp(27px, 4vw, 37px);
+    margin-top: 9px;
+}
+
+.welcome p {
+    color: var(--muted);
+    margin-top: 8px;
+    line-height: 1.7;
+    font-size: 14px;
+}
+
+.hero {
+    min-height: 275px;
+    border-radius: 21px;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: 1.2fr .8fr;
+    background: linear-gradient(120deg, #172554, #344fa3 65%, #7165d8);
+    color: white;
+    margin-bottom: 30px;
+}
+
+.hero-text {
+    padding: 37px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.hero-text .tag {
+    color: #c5d1ff;
+    font-size: 11px;
+    letter-spacing: 1.8px;
+    font-weight: 800;
+    margin-bottom: 14px;
+}
+
+.hero h2 {
+    font-family: 'Manrope', sans-serif;
+    font-size: 29px;
+    line-height: 1.25;
+    margin-bottom: 13px;
+}
+
+.hero p {
+    color: #dce4ff;
+    font-size: 13px;
+    line-height: 1.8;
+    max-width: 450px;
+}
+
+.hero-image {
+    display: grid;
+    place-items: center;
+    background: radial-gradient(circle at center, #ffffff25, transparent 65%);
+    min-height: 240px;
+}
+
+.hero-image .illustration {
+    width: 210px;
+    height: 180px;
+    border-radius: 25px;
+    background: #ffffff12;
+    border: 1px solid #ffffff35;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 13px;
+    transform: rotate(3deg);
+}
+
+.illustration-icon {
+    font-size: 65px;
+}
+
+.illustration-label {
+    font-size: 12px;
+    color: #e1e7ff;
+    font-weight: 700;
+}
+
+/* TARJETAS */
+
+.section-title {
+    margin: 33px 0 17px;
+}
+
+.section-title h2 {
+    font-family: 'Manrope', sans-serif;
+    color: var(--navy);
+    font-size: 21px;
+}
+
+.section-title p {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+.card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 21px;
+    transition: .2s;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 9px 25px #202b4910;
+}
+
+.card-icon {
+    font-size: 22px;
+    margin-bottom: 13px;
+}
+
+.card h3 {
+    color: var(--navy);
+    font-size: 14px;
+    margin-bottom: 7px;
+}
+
+.card p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.card a {
+    display: inline-block;
+    margin-top: 15px;
+    color: var(--blue);
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+/* TABLA */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.stat {
+    background: white;
+    padding: 20px;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+}
+
+.stat strong {
+    display: block;
+    font-family: 'Manrope', sans-serif;
+    font-size: 26px;
+    color: var(--navy);
+}
+
+.stat span {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.table-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 17px;
+    overflow: hidden;
+}
+
+.toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 17px;
+    border-bottom: 1px solid var(--border);
+}
+
+.toolbar input,
+.toolbar select {
+    padding: 11px 13px;
+    border: 1px solid var(--border);
+    background: #fafbff;
+    border-radius: 9px;
+    font-family: inherit;
+    font-size: 12px;
+    outline: none;
+}
+
+.toolbar input {
+    flex: 1;
+    min-width: 180px;
+}
+
+.toolbar select {
+    min-width: 155px;
+}
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 700px;
+}
+
+th {
+    background: #f8f9fd;
+    text-align: left;
+    padding: 16px;
+    color: #8992a8;
+    text-transform: uppercase;
+    font-size: 10px;
+    letter-spacing: .8px;
+}
+
+td {
+    padding: 16px;
+    border-top: 1px solid #f0f1f7;
+    font-size: 12px;
+    color: #59647e;
+}
+
+td:first-child {
+    color: var(--navy);
+    font-weight: 700;
+}
+
+tbody tr:hover {
+    background: #f7f8ff;
+}
+
+.grade {
+    color: var(--blue);
+    background: #edf1ff;
+    padding: 6px 9px;
+    border-radius: 7px;
+    font-weight: 800;
+}
+
+.branch {
+    color: #7968e8;
+    background: #f0edff;
+    padding: 6px 9px;
+    border-radius: 7px;
+}
+
+.status {
+    padding: 13px 17px;
+    border-top: 1px solid var(--border);
+    font-size: 11px;
+    color: var(--muted);
+}
+
+/* APARTADOS VACÍOS */
+
+.empty {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    min-height: 300px;
+    display: grid;
+    place-items: center;
+    text-align: center;
+    padding: 35px;
+}
+
+.empty-icon {
+    font-size: 42px;
+    margin-bottom: 15px;
+}
+
+.empty h2 {
+    color: var(--navy);
+    font-size: 21px;
+    margin-bottom: 9px;
+}
+
+.empty p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* PIE */
+
+footer {
+    margin-top: 40px;
+    border-top: 1px solid var(--border);
+    padding-top: 22px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+@media(max-width: 850px) {
+    .sidebar {
+        width: 190px;
+    }
+
+    main {
+        margin-left: 190px;
+    }
+
+    .content {
+        padding: 25px 20px;
+    }
+
+    .topbar {
+        padding: 0 20px;
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-image {
+        display: none;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width: 600px) {
+    .sidebar {
+        width: 65px;
+        padding: 20px 8px;
+    }
+
+    .logo {
+        padding: 0 4px 30px;
+    }
+
+    .logo-name,
+    .menu-title,
+    .menu-text,
+    .sidebar-bottom {
+        display: none;
+    }
+
+    .menu a {
+        justify-content: center;
+        padding: 13px 5px;
+    }
+
+    main {
+        margin-left: 65px;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
 </head>
 
 <body>
 
-    <div class="container">
+<!-- MENÚ LATERAL -->
+<aside class="sidebar">
 
-        <header>
-            <h1>UniTrack Aragón</h1>
-            <p>Explora las notas de corte y encuentra tu futuro universitario.</p>
-        </header>
+    <div class="logo">
+        <div class="logo-icon">U</div>
+        <span class="logo-name">UniTrack Aragón</span>
+    </div>
 
-        <section class="intro">
-            <h2>Notas de corte universitarias</h2>
-            <p>Consulta los grados, universidades y notas de acceso disponibles.</p>
+    <div class="menu-title">MENÚ PRINCIPAL</div>
+
+    <nav class="menu">
+        <a href="#" class="active" data-page="inicio">
+            <span>⌂</span><span class="menu-text">Inicio</span>
+        </a>
+
+        <a href="#" data-page="notas">
+            <span>▤</span><span class="menu-text">Notas de corte</span>
+        </a>
+
+        <a href="#" data-page="calculadora">
+            <span>⌗</span><span class="menu-text">Calculadora PAU</span>
+        </a>
+
+        <a href="#" data-page="comparador">
+            <span>⇄</span><span class="menu-text">Comparador</span>
+        </a>
+
+        <a href="#" data-page="orientacion">
+            <span>✧</span><span class="menu-text">Orientación</span>
+        </a>
+    </nav>
+
+    <div class="sidebar-bottom">
+        <strong>UniTrack Aragón</strong><br>
+        Tu futuro, tus decisiones.<br>
+        Proyecto educativo.
+    </div>
+
+</aside>
+
+<!-- CONTENIDO -->
+<main>
+
+    <div class="topbar">
+        <div class="topbar-label">Plataforma de orientación universitaria</div>
+        <div class="topbar-tag">ARAGÓN · UNIVERSIDAD</div>
+    </div>
+
+    <div class="content">
+
+        <!-- INICIO -->
+        <section class="page active" id="inicio">
+
+            <div class="welcome">
+                <small>BIENVENIDO A UNITRACK</small>
+                <h1>Tu futuro universitario empieza aquí.</h1>
+                <p>
+                    Una plataforma para explorar, comparar y descubrir
+                    las oportunidades universitarias de Aragón.
+                </p>
+            </div>
+
+            <div class="hero">
+                <div class="hero-text">
+                    <div class="tag">ORIENTACIÓN UNIVERSITARIA</div>
+                    <h2>¿Ya sabes qué quieres estudiar?</h2>
+                    <p>
+                        Elegir una carrera puede ser complicado.
+                        En UniTrack Aragón queremos ayudarte a tomar
+                        una decisión con información clara sobre las
+                        notas de corte y las opciones universitarias.
+                    </p>
+                </div>
+
+                <div class="hero-image">
+                    <div class="illustration">
+                        <div class="illustration-icon">🎓</div>
+                        <div class="illustration-label">
+                            Construye tu futuro
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-title">
+                <h2>¿Qué puedes hacer?</h2>
+                <p>Explora las herramientas de UniTrack Aragón.</p>
+            </div>
+
+            <div class="cards">
+
+                <article class="card">
+                    <div class="card-icon">📊</div>
+                    <h3>Notas de corte</h3>
+                    <p>
+                        Consulta las notas de acceso a diferentes
+                        grados universitarios.
+                    </p>
+                    <a href="#" data-go="notas">Explorar notas →</a>
+                </article>
+
+                <article class="card">
+                    <div class="card-icon">🧮</div>
+                    <h3>Calculadora PAU</h3>
+                    <p>
+                        Calcula tu nota de admisión y descubre
+                        tus posibilidades de acceso.
+                    </p>
+                    <a href="#" data-go="calculadora">Próximamente →</a>
+                </article>
+
+                <article class="card">
+                    <div class="card-icon">🎯</div>
+                    <h3>Orientación académica</h3>
+                    <p>
+                        Descubre diferentes opciones de estudios
+                        según tus intereses.
+                    </p>
+                    <a href="#" data-go="orientacion">Próximamente →</a>
+                </article>
+
+            </div>
+
+            <div class="section-title">
+                <h2>Sobre el proyecto</h2>
+            </div>
+
+            <div class="card">
+                <h3>¿Por qué nace UniTrack Aragón?</h3>
+                <p>
+                    La elección de estudios superiores es una de las
+                    decisiones más importantes después de Bachillerato.
+                    Sin embargo, encontrar y comparar información puede
+                    resultar complicado. Por eso nace UniTrack Aragón:
+                    para reunir información útil y facilitar la
+                    orientación universitaria de los estudiantes.
+                </p>
+            </div>
+
         </section>
 
-        <div class="table-container">
-            <table>
-                <thead id="table-head"></thead>
-                <tbody id="table-body"></tbody>
-            </table>
+        <!-- NOTAS DE CORTE -->
+        <section class="page" id="notas">
 
-            <p class="status" id="status">Cargando datos...</p>
-        </div>
+            <div class="welcome">
+                <small>BASE DE DATOS</small>
+                <h1>Notas de corte</h1>
+                <p>
+                    Consulta los grados universitarios y sus notas
+                    de corte disponibles en nuestra base de datos.
+                </p>
+            </div>
+
+            <div class="stats">
+                <div class="stat">
+                    <strong id="total">—</strong>
+                    <span>Grados registrados</span>
+                </div>
+
+                <div class="stat">
+                    <strong id="provincias">—</strong>
+                    <span>Provincias</span>
+                </div>
+
+                <div class="stat">
+                    <strong id="media">—</strong>
+                    <span>Nota media</span>
+                </div>
+            </div>
+
+            <div class="table-card">
+
+                <div class="toolbar">
+                    <input type="search" id="busqueda"
+                        placeholder="Buscar grado o universidad...">
+
+                    <select id="filtroProvincia">
+                        <option value="">Todas las provincias</option>
+                    </select>
+
+                    <select id="filtroRama">
+                        <option value="">Todas las ramas</option>
+                    </select>
+                </div>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr id="cabecera"></tr>
+                        </thead>
+                        <tbody id="contenido"></tbody>
+                    </table>
+                </div>
+
+                <div class="status" id="estado">
+                    Cargando datos...
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- CALCULADORA -->
+        <section class="page" id="calculadora">
+            <div class="welcome">
+                <small>HERRAMIENTA ACADÉMICA</small>
+                <h1>Calculadora PAU</h1>
+                <p>Calcula y consulta tu nota de admisión universitaria.</p>
+            </div>
+            <div class="empty">
+                <div>
+                    <div class="empty-icon">🧮</div>
+                    <h2>Próximamente</h2>
+                    <p>Estamos preparando esta herramienta.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- COMPARADOR -->
+        <section class="page" id="comparador">
+            <div class="welcome">
+                <small>COMPARACIÓN ACADÉMICA</small>
+                <h1>Comparador de grados</h1>
+                <p>Compara diferentes opciones universitarias.</p>
+            </div>
+            <div class="empty">
+                <div>
+                    <div class="empty-icon">⇄</div>
+                    <h2>Próximamente</h2>
+                    <p>Estamos preparando esta herramienta.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ORIENTACIÓN -->
+        <section class="page" id="orientacion">
+            <div class="welcome">
+                <small>DESCUBRE TU CAMINO</small>
+                <h1>Orientación universitaria</h1>
+                <p>Encuentra estudios que encajen con tus intereses.</p>
+            </div>
+            <div class="empty">
+                <div>
+                    <div class="empty-icon">✧</div>
+                    <h2>Próximamente</h2>
+                    <p>Estamos preparando esta herramienta.</p>
+                </div>
+            </div>
+        </section>
 
         <footer>
-            UniTrack Aragón · Tu futuro universitario empieza aquí.
+            UniTrack Aragón · Proyecto educativo · 2.º Bachillerato
         </footer>
 
     </div>
+</main>
 
-    <script>
-        // Cargar el archivo CSV
-        async function cargarDatos() {
-            const status = document.getElementById("status");
+<script>
+/* NAVEGACIÓN ENTRE APARTADOS */
 
-            try {
-                const respuesta = await fetch("notas.csv");
+function abrirPagina(nombre) {
+    document.querySelectorAll(".page").forEach(p => {
+        p.classList.remove("active");
+    });
 
-                if (!respuesta.ok) {
-                    throw new Error("No se ha encontrado notas.csv");
-                }
+    document.querySelectorAll(".menu a").forEach(a => {
+        a.classList.remove("active");
+    });
 
-                const texto = await respuesta.text();
+    document.getElementById(nombre).classList.add("active");
 
-                // Separar el contenido en líneas
-                const lineas = texto.trim().split(/\r?\n/);
+    const enlace = document.querySelector(
+        `.menu a[data-page="${nombre}"]`
+    );
 
-                // Detectar los encabezados
-                const encabezados = separarCSV(lineas[0]);
+    if (enlace) enlace.classList.add("active");
+}
 
-                // Crear la cabecera de la tabla
-                const head = document.getElementById("table-head");
+document.querySelectorAll(".menu a").forEach(enlace => {
+    enlace.addEventListener("click", e => {
+        e.preventDefault();
+        abrirPagina(enlace.dataset.page);
+    });
+});
 
-                const filaCabecera = document.createElement("tr");
+document.querySelectorAll("[data-go]").forEach(enlace => {
+    enlace.addEventListener("click", e => {
+        e.preventDefault();
+        abrirPagina(enlace.dataset.go);
+    });
+});
 
-                encabezados.forEach(columna => {
-                    const th = document.createElement("th");
-                    th.textContent = columna.replaceAll("_", " ");
-                    filaCabecera.appendChild(th);
-                });
 
-                head.appendChild(filaCabecera);
+/* LECTURA DEL CSV */
 
-                // Crear las filas con los datos
-                const body = document.getElementById("table-body");
+let filas = [];
+let columnas = [];
 
-                for (let i = 1; i < lineas.length; i++) {
-                    if (!lineas[i].trim()) continue;
+function analizarCSV(texto) {
+    const lineas = texto.trim().split(/\r?\n/);
+    if (!lineas.length || !lineas[0]) return [];
 
-                    const valores = separarCSV(lineas[i]);
-                    const fila = document.createElement("tr");
+    const separador = lineas[0].split(";").length >
+        lineas[0].split(",").length ? ";" : ",";
 
-                    valores.forEach(valor => {
-                        const td = document.createElement("td");
+    return lineas.map(linea => {
+        const resultado = [];
+        let valor = "";
+        let comillas = false;
 
-                        // Si el valor es un enlace, convertirlo en clicable
-                        if (valor.startsWith("http://") ||
-                            valor.startsWith("https://")) {
+        for (let i = 0; i < linea.length; i++) {
+            const c = linea[i];
 
-                            const enlace = document.createElement("a");
-                            enlace.href = valor;
-                            enlace.textContent = valor;
-                            enlace.target = "_blank";
-                            enlace.rel = "noopener noreferrer";
-                            td.appendChild(enlace);
-
-                        } else {
-                            td.textContent = valor;
-                        }
-
-                        fila.appendChild(td);
-                    });
-
-                    body.appendChild(fila);
-                }
-
-                status.textContent =
-                    "Datos cargados correctamente: " +
-                    (lineas.length - 1) + " registros.";
-
-            } catch (error) {
-                status.textContent = "Error: " + error.message;
-            }
-        }
-
-        // Separar correctamente los valores del CSV
-        function separarCSV(linea) {
-            const resultado = [];
-            let valor = "";
-            let dentroComillas = false;
-
-            for (let i = 0; i < linea.length; i++) {
-                const caracter = linea[i];
-
-                if (caracter === '"') {
-                    if (dentroComillas && linea[i + 1] === '"') {
-                        valor += '"';
-                        i++;
-                    } else {
-                        dentroComillas = !dentroComillas;
-                    }
-                } else if (caracter === ";" && !dentroComillas) {
-                    resultado.push(valor.trim());
-                    valor = "";
+            if (c === '"') {
+                if (comillas && linea[i + 1] === '"') {
+                    valor += '"';
+                    i++;
                 } else {
-                    valor += caracter;
+                    comillas = !comillas;
                 }
+            } else if (c === separador && !comillas) {
+                resultado.push(valor.trim());
+                valor = "";
+            } else {
+                valor += c;
             }
-
-            resultado.push(valor.trim());
-            return resultado;
         }
 
-        // Ejecutar la función al cargar la página
-        cargarDatos();
-    </script>
+        resultado.push(valor.trim());
+        return resultado;
+    });
+}
+
+function escapar(valor) {
+    return String(valor).replace(/[&<>"']/g, c => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[c]);
+}
+
+function crearCelda(valor, columna) {
+    const seguro = escapar(valor);
+
+    if (columna === "nota_corte") {
+        return `<span class="grade">${seguro}</span>`;
+    }
+
+    if (columna === "rama") {
+        return `<span class="branch">${seguro}</span>`;
+    }
+
+    if (/^https?:\/\//i.test(valor)) {
+        try {
+            const url = new URL(valor);
+            if (url.protocol === "http:" || url.protocol === "https:") {
+                return `<a href="${escapar(url.href)}" target="_blank" rel="noopener noreferrer">Ver enlace ↗</a>`;
+            }
+        } catch(e) {}
+    }
+
+    return seguro;
+}
+
+function mostrarTabla(datos) {
+    document.getElementById("cabecera").innerHTML =
+        columnas.map(c =>
+            `<th>${escapar(c.replaceAll("_", " "))}</th>`
+        ).join("");
+
+    document.getElementById("contenido").innerHTML =
+        datos.map(f => `
+            <tr>
+                ${columnas.map(c =>
+                    `<td>${crearCelda(f[c] || "", c)}</td>`
+                ).join("")}
+            </tr>
+        `).join("");
+
+    document.getElementById("estado").textContent =
+        `Mostrando ${datos.length} de ${filas.length} grados.`;
+}
+
+function cargarFiltros() {
+    const provincias = [...new Set(
+        filas.map(f => f.provincia).filter(Boolean)
+    )].sort();
+
+    const ramas = [...new Set(
+        filas.map(f => f.rama).filter(Boolean)
+    )].sort();
+
+    document.getElementById("filtroProvincia").innerHTML =
+        '<option value="">Todas las provincias</option>' +
+        provincias.map(p =>
+            `<option value="${escapar(p)}">${escapar(p)}</option>`
+        ).join("");
+
+    document.getElementById("filtroRama").innerHTML =
+        '<option value="">Todas las ramas</option>' +
+        ramas.map(r =>
+            `<option value="${escapar(r)}">${escapar(r)}</option>`
+        ).join("");
+}
+
+function filtrar() {
+    const busqueda = document.getElementById("busqueda").value.toLowerCase();
+    const provincia = document.getElementById("filtroProvincia").value;
+    const rama = document.getElementById("filtroRama").value;
+
+    const resultado = filas.filter(f => {
+        const coincideTexto = Object.values(f).some(v =>
+            v.toLowerCase().includes(busqueda)
+        );
+
+        return coincideTexto &&
+            (!provincia || f.provincia === provincia) &&
+            (!rama || f.rama === rama);
+    });
+
+    mostrarTabla(resultado);
+}
+
+async function cargarDatos() {
+    try {
+        const respuesta = await fetch("notas.csv");
+
+        if (!respuesta.ok) {
+            throw new Error("No se encuentra notas.csv.");
+        }
+
+        const texto = await respuesta.text();
+        const datos = analizarCSV(texto);
+
+        if (datos.length < 2) {
+            throw new Error("El CSV no contiene suficientes datos.");
+        }
+
+        columnas = datos[0].map(c => c.trim().toLowerCase());
+
+        filas = datos.slice(1)
+            .filter(f => f.some(v => v.trim() !== ""))
+            .map(valores => {
+                const objeto = {};
+                columnas.forEach((c, i) => {
+                    objeto[c] = valores[i] || "";
+                });
+                return objeto;
+            });
+
+        document.getElementById("total").textContent = filas.length;
+
+        document.getElementById("provincias").textContent =
+            new Set(filas.map(f => f.provincia).filter(Boolean)).size;
+
+        const notas = filas.map(f =>
+            Number((f.nota_corte || "").replace(",", "."))
+        ).filter(n => Number.isFinite(n));
+
+        document.getElementById("media").textContent =
+            notas.length
+                ? (notas.reduce((a,b) => a+b, 0) / notas.length).toFixed(2)
+                : "—";
+
+        cargarFiltros();
+        mostrarTabla(filas);
+
+        document.getElementById("busqueda").addEventListener("input", filtrar);
+        document.getElementById("filtroProvincia").addEventListener("change", filtrar);
+        document.getElementById("filtroRama").addEventListener("change", filtrar);
+
+    } catch(error) {
+        document.getElementById("estado").textContent =
+            "Error: " + error.message;
+        document.getElementById("estado").style.color = "#c24141";
+    }
+}
+
+cargarDatos();
+</script>
 
 </body>
 </html>
-
-
