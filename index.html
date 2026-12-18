@@ -941,13 +941,13 @@ function cargarFiltros() {
     document.getElementById("filtroProvincia").innerHTML =
         '<option value="">Todas las provincias</option>' +
         provincias.map(p =>
-            `<option value="${escapar(p)}">${escapar(p)}</option>`
+            `<option value="escapar(p)">{escapar(p)}</option>`
         ).join("");
 
     document.getElementById("filtroRama").innerHTML =
         '<option value="">Todas las ramas</option>' +
         ramas.map(r =>
-            `<option value="${escapar(r)}">${escapar(r)}</option>`
+            `<option value="escapar(r)">{escapar(r)}</option>`
         ).join("");
 }
 
@@ -1029,3 +1029,5 @@ cargarDatos();
 
 </body>
 </html>
+
+
